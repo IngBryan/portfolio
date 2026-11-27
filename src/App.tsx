@@ -31,30 +31,30 @@ function App() {
       <section className="container section text-white" id="section1" aria-labelledby="about-heading">
         <ScrollReveal>
           <h2 id="about-heading" className="about-text about-text--lead">
-            Soy analista en computación.
+            Soy Analista en Computación.
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={80}>
           <p className="text-start about-text mt-3">
-            Actualmente trabajo como desarrollador Junior en{' '}
+            Estudiante avanzado de Ingeniería en Computación (UdelaR), actualmente realizando mi proyecto de
+            grado. Trabajo como Software Engineer en{' '}
             <a
-              href="https://www.montevideocomm.uy"
+              href="https://www.hinweiss.com/landing/index.html"
               target="_blank"
               rel="noopener noreferrer"
               className="about-company-link"
             >
-              <img src="/LogoMontevideoCOMM.jpg" alt="Logo Montevideo COMM" loading="lazy" width={27} height={28} />
-              Montevideo COMM
+              <img src="/hinweiss_logo.jfif" alt="Logo Hinweiss" loading="lazy" width={27} height={28} />
+              Hinweiss
             </a>
-            .
+            , desarrollando aplicaciones full-stack con Java, Next.js y AWS.
           </p>
         </ScrollReveal>
         <ScrollReveal delay={160}>
           <p className="text-start about-text about-text--body mt-4">
-            Soy un desarrollador que recién comienza en la industria, pero con una fuerte pasión por crear
-            soluciones digitales eficientes, usables y alineadas con las necesidades del cliente. Me destaco
-            por mi capacidad de aprendizaje continuo y un enfoque práctico orientado a la resolución de
-            problemas.
+            Me gusta desarrollar end to end, desde entender el problema hasta ponerlo en producción y
+            monitorearlo. Disfruto optimizar sistemas: rediseñé procesos críticos de sincronización de datos
+            que pasaron a tardar un 60% menos.
           </p>
         </ScrollReveal>
       </section>

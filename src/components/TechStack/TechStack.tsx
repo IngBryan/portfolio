@@ -21,7 +21,9 @@ export const TechStack = () => {
             <ul className="bento-grid__list">
               {category.items.map((item) => (
                 <li key={item.name} className="tech-chip">
-                  <img src={item.src} alt="" className="tech-chip__icon" loading="lazy" width={28} height={28} />
+                  {item.src && (
+                    <img src={item.src} alt="" className="tech-chip__icon" loading="lazy" width={28} height={28} />
+                  )}
                   <span className="tech-chip__label">{item.name}</span>
                 </li>
               ))}

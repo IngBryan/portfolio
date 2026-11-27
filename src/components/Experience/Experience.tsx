@@ -45,6 +45,36 @@ export const Experience = () => {
                   )}
                 </div>
                 <p className="timeline__description">{item.description}</p>
+                {item.highlights && item.highlights.length > 0 && (
+                  <div className="timeline__highlights">
+                    {item.highlights.map((highlight) => (
+                      <article key={highlight.title} className="highlight-card">
+                        <h4 className="highlight-card__title">{highlight.title}</h4>
+                        <p className="highlight-card__row">
+                          <span className="highlight-card__label">Problema:</span> {highlight.problem}
+                        </p>
+                        {highlight.developmentTime && (
+                          <p className="highlight-card__row">
+                            <span className="highlight-card__label">Tiempo de desarrollo:</span>{' '}
+                            {highlight.developmentTime}
+                          </p>
+                        )}
+                        <p className="highlight-card__row">
+                          <span className="highlight-card__label">Solución:</span> {highlight.solution}
+                        </p>
+                        {highlight.challenges && (
+                          <p className="highlight-card__row">
+                            <span className="highlight-card__label">Problemas encontrados:</span>{' '}
+                            {highlight.challenges}
+                          </p>
+                        )}
+                        <p className="highlight-card__row">
+                          <span className="highlight-card__label">Resultado:</span> {highlight.result}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                )}
                 <ul className="timeline__tags">
                   {item.technologies.map((tech) => (
                     <li key={tech} className="tag-pill">
