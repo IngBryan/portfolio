@@ -1,22 +1,28 @@
 import { useForm, ValidationError } from '@formspree/react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { z } from 'zod';
 import { siteConfig } from '../../data/site';
+import { useI18n } from '../../i18n/context';
 
-const formSchema = z.object({
-  name: z.string().min(1, 'El nombre es obligatorio'),
-  email: z.string().email('Correo inválido'),
-  phone: z.string(),
-  message: z.string().min(1, 'Debe ingresar un mensaje'),
-});
-
-type ZodErrors = Partial<Record<keyof z.infer<typeof formSchema>, string>>;
+type ZodErrors = Partial<Record<'name' | 'email' | 'phone' | 'message', string>>;
 
 export const ContactForm = () => {
+  const { t } = useI18n();
   const [formspreeState, formspreeSubmit] = useForm('xzzlbowq');
   const [zodErrors, setZodErrors] = useState<ZodErrors>({});
   const [showToast, setShowToast] = useState(false);
   const [fadeClass, setFadeClass] = useState('');
+
+  const formSchema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(1, t.contact.errors.name),
+        email: z.string().email(t.contact.errors.email),
+        phone: z.string(),
+        message: z.string().min(1, t.contact.errors.message),
+      }),
+    [t]
+  );
 
   useEffect(() => {
     if (showToast) {
@@ -65,13 +71,13 @@ export const ContactForm = () => {
     <>
       <div className="contact-grid">
         <aside className="contact-info">
-          <h3 className="contact-info__title">Hablemos</h3>
+          <h3 className="contact-info__title">{t.contact.infoTitle}</h3>
           <div className="contact-info__item">
-            <span className="contact-info__label">Ubicación</span>
+            <span className="contact-info__label">{t.contact.locationLabel}</span>
             <span className="contact-info__value">{siteConfig.location}</span>
           </div>
           <div className="contact-info__item">
-            <span className="contact-info__label">Redes</span>
+            <span className="contact-info__label">{t.contact.socialLabel}</span>
             <span className="contact-info__value">
               <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">
                 GitHub
@@ -89,13 +95,14 @@ export const ContactForm = () => {
         <form className="contact-form" onSubmit={onSubmit} noValidate>
           <div className="contact-form__field">
             <label htmlFor="name" className="form-label-custom">
-              Nombre<span className="text-danger">*</span>
+              {t.contact.form.name}
+              <span className="text-danger">*</span>
             </label>
             <input
               id="name"
               name="name"
               className="form-control-custom"
-              placeholder="Nombre / Empresa"
+              placeholder={t.contact.form.namePlaceholder}
             />
             {zodErrors.name && <p className="form-error">{zodErrors.name}</p>}
             <ValidationError prefix="Name" field="name" errors={formspreeState.errors} />
@@ -103,14 +110,15 @@ export const ContactForm = () => {
 
           <div className="contact-form__field">
             <label htmlFor="email" className="form-label-custom">
-              Correo<span className="text-danger">*</span>
+              {t.contact.form.email}
+              <span className="text-danger">*</span>
             </label>
             <input
               id="email"
               name="email"
               type="email"
               className="form-control-custom"
-              placeholder="Correo"
+              placeholder={t.contact.form.emailPlaceholder}
             />
             {zodErrors.email && <p className="form-error">{zodErrors.email}</p>}
             <ValidationError prefix="Email" field="email" errors={formspreeState.errors} />
@@ -118,14 +126,14 @@ export const ContactForm = () => {
 
           <div className="contact-form__field">
             <label htmlFor="phone" className="form-label-custom">
-              Teléfono
+              {t.contact.form.phone}
             </label>
             <input
               id="phone"
               name="phone"
               type="tel"
               className="form-control-custom"
-              placeholder="Teléfono (opcional)"
+              placeholder={t.contact.form.phonePlaceholder}
             />
             {zodErrors.phone && <p className="form-error">{zodErrors.phone}</p>}
             <ValidationError prefix="Phone" errors={formspreeState.errors} />
@@ -133,13 +141,14 @@ export const ContactForm = () => {
 
           <div className="contact-form__field">
             <label htmlFor="message" className="form-label-custom">
-              Mensaje<span className="text-danger">*</span>
+              {t.contact.form.message}
+              <span className="text-danger">*</span>
             </label>
             <textarea
               id="message"
               name="message"
               className="form-control-custom"
-              placeholder="Mensaje..."
+              placeholder={t.contact.form.messagePlaceholder}
               rows={4}
             />
             {zodErrors.message && <p className="form-error">{zodErrors.message}</p>}
@@ -152,7 +161,7 @@ export const ContactForm = () => {
               className={`btn btn-primary-custom btn-lg ${formspreeState.submitting ? 'contact-form__submit--loading' : ''}`}
               disabled={formspreeState.submitting}
             >
-              {formspreeState.submitting ? 'Enviando...' : 'Enviar'}
+              {formspreeState.submitting ? t.contact.form.submitting : t.contact.form.submit}
             </button>
           </div>
         </form>
@@ -161,11 +170,11 @@ export const ContactForm = () => {
       {showToast && (
         <div className="toast-container-custom position-fixed bottom-0 end-0 p-3">
           <div className={`custom-toast d-flex ${fadeClass}`} role="alert">
-            <div className="toast-body-custom">Tu mensaje fue enviado correctamente.</div>
+            <div className="toast-body-custom">{t.contact.form.success}</div>
             <button
               type="button"
               className="btn-close btn-close-white me-2 m-auto"
-              aria-label="Cerrar notificación"
+              aria-label={t.contact.form.closeToast}
               onClick={closeToast}
             />
           </div>

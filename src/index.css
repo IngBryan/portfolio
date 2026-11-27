@@ -111,27 +111,57 @@ body::after {
    contenido al hacer scroll. Usa scroll-driven animations, sin JS. */
 .parallax-bg {
   position: fixed;
-  inset: -12% 0;
+  inset: -28% 0;
   z-index: -3;
   pointer-events: none;
   background: url('/Gradient-4.png') center / cover no-repeat;
-  opacity: 0.22;
-  transform: translate3d(0, 0, 0) scale(1.15);
+  opacity: 0.3;
+  transform: translate3d(0, 0, 0) scale(1.2);
+  will-change: transform;
+}
+
+.parallax-stars {
+  position: fixed;
+  inset: -32% 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, rgba(255, 255, 255, 0.85), transparent 100%),
+    radial-gradient(1.7px 1.7px at 150px 110px, rgba(196, 181, 253, 0.9), transparent 100%),
+    radial-gradient(2.2px 2.2px at 240px 30px, rgba(255, 255, 255, 0.55), transparent 100%),
+    radial-gradient(1.6px 1.6px at 80px 190px, rgba(103, 232, 249, 0.7), transparent 100%),
+    radial-gradient(1.9px 1.9px at 290px 220px, rgba(255, 255, 255, 0.5), transparent 100%);
+  background-size: 300px 250px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, black 20%, transparent 85%);
   will-change: transform;
 }
 
 @supports (animation-timeline: scroll()) {
   .parallax-bg {
-    animation: parallax-shift linear;
+    animation: parallax-slow linear;
     animation-timeline: scroll(root block);
   }
 
-  @keyframes parallax-shift {
+  .parallax-stars {
+    animation: parallax-fast linear;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes parallax-slow {
     from {
-      transform: translate3d(0, -7%, 0) scale(1.15);
+      transform: translate3d(0, -10%, 0) scale(1.2);
     }
     to {
-      transform: translate3d(0, 7%, 0) scale(1.15);
+      transform: translate3d(0, 10%, 0) scale(1.2);
+    }
+  }
+
+  @keyframes parallax-fast {
+    from {
+      transform: translate3d(0, -16%, 0);
+    }
+    to {
+      transform: translate3d(0, 16%, 0);
     }
   }
 }

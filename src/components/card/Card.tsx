@@ -1,5 +1,6 @@
 import { Carousel } from './components';
 import { TechIconProps } from '../TechIcon/TechIcon';
+import { useI18n } from '../../i18n/context';
 import { asset } from '../../utils/asset';
 
 export interface Data {
@@ -21,6 +22,8 @@ interface Props {
 }
 
 export const Card = (p: Props) => {
+  const { t } = useI18n();
+
   const media =
     p.mainRoutes.length > 0 ? (
       <div className="col-md-4 project-card__media d-flex align-items-center position-relative">
@@ -55,7 +58,7 @@ export const Card = (p: Props) => {
             </h3>
             <p className="project-card__body-text">{p.body}</p>
 
-            <ul className="project-card__tags" aria-label="Tecnologías del proyecto">
+            <ul className="project-card__tags" aria-label={t.projects.techsLabel}>
               {p.tags.map((tag) => (
                 <li key={tag} className="tag-pill">
                   {tag}
@@ -72,7 +75,7 @@ export const Card = (p: Props) => {
                     rel="noopener noreferrer"
                     className="project-card__link"
                   >
-                    Ver demo
+                    {t.projects.viewDemo}
                   </a>
                 )}
                 {p.githubUrl && (
@@ -82,7 +85,7 @@ export const Card = (p: Props) => {
                     rel="noopener noreferrer"
                     className="project-card__link"
                   >
-                    GitHub
+                    {t.projects.viewCode}
                   </a>
                 )}
               </div>

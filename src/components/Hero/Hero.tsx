@@ -1,6 +1,7 @@
 import { siteConfig } from '../../data/site';
 import { SpecialText } from '../specialText/SpecialText';
 import { ScrollReveal } from '../ScrollReveal/ScrollReveal';
+import { useI18n } from '../../i18n/context';
 import image1 from '/foto.jpg';
 
 interface HeroProps {
@@ -8,8 +9,10 @@ interface HeroProps {
 }
 
 export const Hero = ({ onNavigate }: HeroProps) => {
+  const { t, lang } = useI18n();
+
   return (
-    <section className="hero container text-white" id="section0" aria-label="Inicio">
+    <section className="hero container text-white" id="section0" aria-label={t.hero.sectionLabel}>
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__orb hero__orb--1" />
         <div className="hero__orb hero__orb--2" />
@@ -24,7 +27,7 @@ export const Hero = ({ onNavigate }: HeroProps) => {
                 src={image1}
                 className="hero__photo"
                 id="img1"
-                alt={`Foto de ${siteConfig.name}`}
+                alt={t.hero.photoAlt}
                 loading="eager"
                 width={300}
                 height={300}
@@ -37,15 +40,15 @@ export const Hero = ({ onNavigate }: HeroProps) => {
           <ScrollReveal delay={100}>
             <div className="hero__badge">
               <span className="hero__badge-dot" aria-hidden="true" />
-              {siteConfig.location} · Software Engineer
+              {siteConfig.location} · {t.hero.badgeRole}
             </div>
-            <SpecialText text1="Hola! Soy " text2="Bryan Salamone." />
+            <SpecialText key={lang} text1={t.hero.greeting} text2={t.hero.name} />
             <div className="hero__tagline">
-              <span className="hero__tagline-lead">Un Desarrollador que</span>
+              <span className="hero__tagline-lead">{t.hero.taglineLead}</span>
               <span className="hero__tagline-main">
-                Aprende <span className="elipse">Continuamente...</span>
+                {t.hero.taglineMain} <span className="elipse">{t.hero.taglineHighlight}</span>
               </span>
-              <span className="hero__tagline-sub">Porque quedarse quieto es quedarse atrás.</span>
+              <span className="hero__tagline-sub">{t.hero.taglineSub}</span>
             </div>
 
             <div className="hero__actions">
@@ -54,14 +57,14 @@ export const Hero = ({ onNavigate }: HeroProps) => {
                 className="btn btn-primary-custom"
                 onClick={() => onNavigate('section3')}
               >
-                Ver proyectos
+                {t.hero.ctaProjects}
               </button>
               <button
                 type="button"
                 className="btn btn-outline-custom"
                 onClick={() => onNavigate('section5')}
               >
-                Contactar
+                {t.hero.ctaContact}
               </button>
             </div>
 

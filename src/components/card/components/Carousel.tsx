@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Data } from '../Card';
+import { useI18n } from '../../../i18n/context';
 import { asset } from '../../../utils/asset';
 
 interface CarouselProps {
@@ -8,6 +9,7 @@ interface CarouselProps {
 }
 
 export const Carousel = ({ items, id }: CarouselProps) => {
+  const { t } = useI18n();
   const [showModal, setShowModal] = useState(false);
   const [modalContent, setModalContent] = useState<{ route: string; type: string } | null>(null);
 
@@ -47,25 +49,25 @@ export const Carousel = ({ items, id }: CarouselProps) => {
                   <img
                     src={asset(item.route)}
                     className="d-block w-100"
-                    alt={`Captura del proyecto, slide ${index + 1}`}
+                    alt={`${t.projects.slideAlt} ${index + 1}`}
                     loading="lazy"
                   />
                   <button
                     type="button"
                     className="carousel-expand-btn"
-                    aria-label="Ampliar imagen"
+                    aria-label={t.projects.expandImage}
                     onClick={(e) => {
                       e.stopPropagation();
                       openModal(item);
                     }}
                   >
-                    Ampliar
+                    {t.projects.expand}
                   </button>
                 </div>
               ) : (
                 <video className="d-block w-100" controls preload="metadata">
                   <source src={asset(item.route)} type="video/mp4" />
-                  Tu navegador no soporta la reproducción de videos.
+                  {t.projects.videoFallback}
                 </video>
               )}
             </div>
@@ -79,15 +81,15 @@ export const Carousel = ({ items, id }: CarouselProps) => {
           onClick={handleClose}
           role="dialog"
           aria-modal="true"
-          aria-label="Vista ampliada de imagen"
+          aria-label={t.projects.enlargedView}
         >
           <button type="button" className="image-modal__close" onClick={handleClose}>
-            Cerrar
+            {t.projects.close}
           </button>
           <img
             src={asset(modalContent.route)}
             className="image-modal__img"
-            alt="Imagen ampliada del proyecto"
+            alt={t.projects.enlargedAlt}
             onClick={(e) => e.stopPropagation()}
           />
         </div>
