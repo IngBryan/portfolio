@@ -1,10 +1,12 @@
 import { experience } from '../../data/site';
 import { ScrollReveal } from '../ScrollReveal/ScrollReveal';
+import { asset } from '../../utils/asset';
 
 export const Experience = () => {
   return (
     <section className="container section text-white" id="section2" aria-labelledby="experience-heading">
       <ScrollReveal>
+        <p className="section-eyebrow">01 — Trayectoria</p>
         <h2 id="experience-heading" className="section-title">
           Experiencia Laboral
         </h2>
@@ -15,13 +17,13 @@ export const Experience = () => {
           <ScrollReveal key={item.company} delay={index * 100}>
             <article className="timeline__item">
               <div className="timeline__marker" aria-hidden="true" />
-              <div className="timeline__card degrade">
+              <div className="timeline__card degrade spotlight">
                 <div className="timeline__header">
                   <div className="timeline__meta">
                     <span className="timeline__period">{item.period}</span>
                     {item.logo && (
                       <img
-                        src={item.logo}
+                        src={asset(item.logo)}
                         alt=""
                         className="timeline__logo"
                         loading="lazy"

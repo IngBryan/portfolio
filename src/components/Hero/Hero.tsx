@@ -35,6 +35,10 @@ export const Hero = ({ onNavigate }: HeroProps) => {
 
         <div className="col-12 col-md-7">
           <ScrollReveal delay={100}>
+            <div className="hero__badge">
+              <span className="hero__badge-dot" aria-hidden="true" />
+              {siteConfig.location} · Software Engineer
+            </div>
             <SpecialText text1="Hola! Soy " text2="Bryan Salamone." />
             <div className="hero__tagline">
               <span className="hero__tagline-lead">Un Desarrollador que</span>

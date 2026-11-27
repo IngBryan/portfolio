@@ -94,7 +94,7 @@ export interface ProjectData {
 export const projects: ProjectData[] = [
   {
     id: 'Portfolio',
-    mainRoutes: [{ route: '/portfolio.PNG', type: 'image' }],
+    mainRoutes: [],
     title1: 'Proyecto Destacado',
     title2: 'Mi Portafolio',
     body: `Este portafolio fue desarrollado con React, TypeScript, CSS, HTML y Bootstrap.

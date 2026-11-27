@@ -1,5 +1,6 @@
 import { Carousel } from './components';
 import { TechIconProps } from '../TechIcon/TechIcon';
+import { asset } from '../../utils/asset';
 
 export interface Data {
   route: string;
@@ -20,22 +21,31 @@ interface Props {
 }
 
 export const Card = (p: Props) => {
+  const media =
+    p.mainRoutes.length > 0 ? (
+      <div className="col-md-4 project-card__media d-flex align-items-center position-relative">
+        <img
+          src={asset('/Gradient-3.png')}
+          alt=""
+          className="position-absolute top-0 start-0 w-100 h-100 project-card__media-bg"
+          loading="lazy"
+        />
+        <div className="position-relative w-100" style={{ zIndex: 1 }}>
+          <Carousel id={p.id} items={p.mainRoutes} />
+        </div>
+      </div>
+    ) : (
+      <div className="col-md-4 d-flex align-items-center">
+        <div className="project-visual" aria-hidden="true">
+          <span className="project-visual__glyph">&lt;/&gt;</span>
+        </div>
+      </div>
+    );
+
   return (
-    <article className="project-card" aria-labelledby={`project-${p.id}`}>
+    <article className="project-card spotlight" aria-labelledby={`project-${p.id}`}>
       <div className={`row g-0 ${p.imageLeft ? 'flex-column-reverse flex-md-row' : 'flex-column flex-md-row'}`}>
-        {p.imageLeft && (
-          <div className="col-md-4 project-card__media d-flex align-items-center position-relative">
-            <img
-              src="/Gradient-3.png"
-              alt=""
-              className="position-absolute top-0 start-0 w-100 h-100 project-card__media-bg"
-              loading="lazy"
-            />
-            <div className="position-relative w-100" style={{ zIndex: 1 }}>
-              <Carousel id={p.id} items={p.mainRoutes} />
-            </div>
-          </div>
-        )}
+        {p.imageLeft && media}
 
         <div className={`col-md-7 d-flex align-items-center ${!p.imageLeft ? 'me-0 me-sm-4' : 'ms-0 ms-sm-4'}`}>
           <div className="card-body p-3 p-md-4">
@@ -80,19 +90,7 @@ export const Card = (p: Props) => {
           </div>
         </div>
 
-        {!p.imageLeft && (
-          <div className="col-md-4 project-card__media d-flex align-items-center position-relative">
-            <img
-              src="/Gradient-3.png"
-              alt=""
-              className="position-absolute top-0 start-0 w-100 h-100 project-card__media-bg"
-              loading="lazy"
-            />
-            <div className="position-relative w-100" style={{ zIndex: 1 }}>
-              <Carousel id={p.id} items={p.mainRoutes} />
-            </div>
-          </div>
-        )}
+        {!p.imageLeft && media}
       </div>
 
       <div className="row pb-3">
@@ -100,7 +98,7 @@ export const Card = (p: Props) => {
           {p.imageTechnology.map((item, index) => (
             <img
               key={index}
-              src={item.src}
+              src={asset(item.src)}
               alt={item.alt}
               title={item.tooltip}
               loading="lazy"

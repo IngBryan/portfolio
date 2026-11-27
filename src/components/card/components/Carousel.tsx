@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Data } from '../Card';
+import { asset } from '../../../utils/asset';
 
 interface CarouselProps {
   items: Data[];
@@ -44,7 +45,7 @@ export const Carousel = ({ items, id }: CarouselProps) => {
               {item.type === 'image' ? (
                 <div className="carousel-media-wrapper" onClick={() => openModal(item)}>
                   <img
-                    src={item.route}
+                    src={asset(item.route)}
                     className="d-block w-100"
                     alt={`Captura del proyecto, slide ${index + 1}`}
                     loading="lazy"
@@ -63,7 +64,7 @@ export const Carousel = ({ items, id }: CarouselProps) => {
                 </div>
               ) : (
                 <video className="d-block w-100" controls preload="metadata">
-                  <source src={item.route} type="video/mp4" />
+                  <source src={asset(item.route)} type="video/mp4" />
                   Tu navegador no soporta la reproducción de videos.
                 </video>
               )}
@@ -84,7 +85,7 @@ export const Carousel = ({ items, id }: CarouselProps) => {
             Cerrar
           </button>
           <img
-            src={modalContent.route}
+            src={asset(modalContent.route)}
             className="image-modal__img"
             alt="Imagen ampliada del proyecto"
             onClick={(e) => e.stopPropagation()}

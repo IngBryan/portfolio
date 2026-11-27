@@ -11,6 +11,8 @@ import {
 } from './components';
 import { scrollToSection } from './components/nav/Nav';
 import { projects } from './data/site';
+import { useSpotlight } from './hooks/useSpotlight';
+import { asset } from './utils/asset';
 
 const NAV_SECTIONS = [
   { id: 'section0', text: 'Inicio' },
@@ -22,8 +24,12 @@ const NAV_SECTIONS = [
 ];
 
 function App() {
+  useSpotlight();
+
   return (
     <>
+      <div className="parallax-bg" aria-hidden="true" />
+
       <Nav sections={NAV_SECTIONS} />
 
       <Hero onNavigate={scrollToSection} />
@@ -44,7 +50,13 @@ function App() {
               rel="noopener noreferrer"
               className="about-company-link"
             >
-              <img src="/hinweiss_logo.jfif" alt="Logo Hinweiss" loading="lazy" width={27} height={28} />
+              <img
+                src={asset('/hinweiss_logo.jfif')}
+                alt="Logo Hinweiss"
+                loading="lazy"
+                width={27}
+                height={28}
+              />
               Hinweiss
             </a>
             , desarrollando aplicaciones full-stack con Java, Next.js y AWS.
@@ -63,6 +75,7 @@ function App() {
 
       <section className="container section text-white" id="section3" aria-labelledby="projects-heading">
         <ScrollReveal>
+          <p className="section-eyebrow">02 — Trabajos</p>
           <h2 id="projects-heading" className="section-title">
             Proyectos
           </h2>
@@ -89,6 +102,7 @@ function App() {
 
       <section className="container section text-white contact-section" id="section5" aria-labelledby="contact-heading">
         <ScrollReveal>
+          <p className="section-eyebrow section-eyebrow--center">04 — Hablemos</p>
           <h2 id="contact-heading" className="section-title section-title--center">
             Contacto
           </h2>
