@@ -58,7 +58,7 @@ export const es = {
             solution:
               'Construí un wizard donde cada proveedor declara sus pasos y campos mediante el patrón de diseño Strategy. \nEn el frontend, un único formulario genérico arma la pantalla a partir de esos campos, sin tener que programar una pantalla distinta por proveedor. Agregué una capa intermedia entre el frontend y los proveedores (BFF) que actúa como Facade: una única puerta de entrada que despacha por acción y normaliza la respuesta de cada proveedor a un contrato único. \nEn el backend combiné los patrones de diseño Strategy + Template Method para compartir la lógica común entre proveedores, y Factory para instanciar el cliente correcto según el tenant.',
             challenges:
-              'Usando Claude, la primera iteración fue un prototipo funcional pero no escalable, con responsabilidades mal separadas. Aprendí a evaluar mejor cada herramienta externa antes de sumarla y a priorizar el diseño de la solución antes de programar, evitando introducir deuda técnica a futuro.',
+              'La primera versión salió rápido pero poco escalable: las responsabilidades estaban mezcladas y el mantenimiento iba a salir caro. La rediseñé antes de seguir avanzando, y me quedaron dos costumbres: evaluar cada herramienta externa antes de sumarla y darle tiempo al diseño antes de programar.',
             result:
               'La campaña se arma y lanza sin salir de la plataforma. Al desacoplar cada proveedor del flujo mediante Strategy y Factory, sumar uno nuevo es declarar su estrategia, sin tocar el wizard ni el resto del backend.',
           },
@@ -88,10 +88,13 @@ export const es = {
   projects: {
     eyebrow: '02 — Trabajos',
     title: 'Proyectos',
-    featured: 'Proyecto Destacado',
     viewDemo: 'Ver demo',
+    viewArticle: 'Artículo técnico',
+    viewArchitecture: 'Documento de arquitectura',
     viewCode: 'GitHub',
     techsLabel: 'Tecnologías del proyecto',
+    prevSlide: 'Anterior',
+    nextSlide: 'Siguiente',
     expand: 'Ampliar',
     expandImage: 'Ampliar imagen',
     close: 'Cerrar',
@@ -100,12 +103,23 @@ export const es = {
     slideAlt: 'Captura del proyecto, slide',
     videoFallback: 'Tu navegador no soporta la reproducción de videos.',
     items: {
+      CargaUy: {
+        eyebrow: 'Proyecto Destacado',
+        title: 'Carga.uy',
+        body: `Plataforma para gestionar y fiscalizar el transporte de carga regulado por el MTOP, desarrollada en el Taller de Sistemas Empresariales (FIng, UdelaR): Jakarta EE sobre WildFly, tres frontends en Next.js, PostgreSQL y MongoDB.
+
+Trabajé en el componente central, sobre todo en el servicio de fiscalización automática —consume los eventos de tracking desde RabbitMQ, los persiste en MongoDB y aplica reglas configurables que abren casos de infracción—, en el dashboard y los reportes del backoffice, y en el despliegue: Kubernetes sobre la nube de ANTEL, nodos periféricos en OpenShift, autoescalado con KEDA y HPA, integración con Grafana Cloud mediante Alloy y pruebas de carga con k6.
+
+En la prueba de estrés el sistema sostuvo unos 12.450 eventos/s confirmados sin pérdidas (20,9 millones de eventos) y las consultas del frontoffice respondieron con un p95 de 59 ms.`,
+      },
       Portfolio: {
+        eyebrow: 'Proyecto Destacado',
         title: 'Mi Portafolio',
         body: `Este portafolio fue desarrollado con React, TypeScript, CSS, HTML y Bootstrap.
 Cada sección tiene un objetivo específico: presentarme, mostrar mis proyectos, listar mis conocimientos y ofrecer una forma de contactarme fácilmente.`,
       },
       Antel: {
+        eyebrow: 'Proyecto Destacado',
         title: 'Antel Challenge',
         body: `Proyecto realizado para Antel Tech Challenge 2025 - Desafío Accesa.
 

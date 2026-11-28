@@ -276,10 +276,10 @@ section[id] {
 /* ---------- Scroll reveal ---------- */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(32px);
-  filter: blur(6px);
-  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo),
-    filter 0.7s var(--ease-out-expo);
+  transform: translateY(24px);
+  filter: blur(2px);
+  transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo),
+    filter 0.3s linear;
 }
 
 .scroll-reveal--visible {

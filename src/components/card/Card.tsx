@@ -19,6 +19,8 @@ interface Props {
   id: string;
   demoUrl?: string;
   githubUrl?: string;
+  articleUrl?: string;
+  architectureUrl?: string;
 }
 
 export const Card = (p: Props) => {
@@ -66,7 +68,7 @@ export const Card = (p: Props) => {
               ))}
             </ul>
 
-            {(p.demoUrl || p.githubUrl) && (
+            {(p.demoUrl || p.githubUrl || p.articleUrl || p.architectureUrl) && (
               <div className="project-card__actions">
                 {p.demoUrl && (
                   <a
@@ -88,6 +90,26 @@ export const Card = (p: Props) => {
                     {t.projects.viewCode}
                   </a>
                 )}
+                {p.articleUrl && (
+                  <a
+                    href={asset(p.articleUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-card__link"
+                  >
+                    {t.projects.viewArticle}
+                  </a>
+                )}
+                {p.architectureUrl && (
+                  <a
+                    href={asset(p.architectureUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-card__link"
+                  >
+                    {t.projects.viewArchitecture}
+                  </a>
+                )}
               </div>
             )}
           </div>
@@ -107,7 +129,9 @@ export const Card = (p: Props) => {
               loading="lazy"
               width={48}
               height={48}
-              style={{ background: 'transparent', border: 'none', borderRadius: 8 }}
+              className={`project-card__tech-icon${
+                item.src.endsWith('.svg') ? ' project-card__tech-icon--bleed' : ''
+              }`}
             />
           ))}
         </div>

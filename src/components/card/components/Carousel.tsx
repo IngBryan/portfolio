@@ -41,6 +41,33 @@ export const Carousel = ({ items, id }: CarouselProps) => {
           ))}
         </div>
 
+        {items.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="carousel-nav carousel-nav--prev"
+              data-bs-target={`#${id}`}
+              data-bs-slide="prev"
+              aria-label={t.projects.prevSlide}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="carousel-nav carousel-nav--next"
+              data-bs-target={`#${id}`}
+              data-bs-slide="next"
+              aria-label={t.projects.nextSlide}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </>
+        )}
+
         <div className="carousel-inner">
           {items.map((item, index) => (
             <div key={index} className={`carousel-item ${index === 0 ? 'active' : ''}`}>

@@ -82,7 +82,7 @@ function App() {
           <ScrollReveal key={project.id} delay={index * 100}>
             <Card
               mainRoutes={project.mainRoutes}
-              title1={t.projects.featured}
+              title1={t.projects.items[project.id].eyebrow}
               title2={t.projects.items[project.id].title}
               body={t.projects.items[project.id].body}
               tags={project.tags}
@@ -91,6 +91,8 @@ function App() {
               id={project.id}
               demoUrl={project.demoUrl}
               githubUrl={project.githubUrl}
+              articleUrl={project.articleUrl}
+              architectureUrl={project.architectureUrl}
             />
           </ScrollReveal>
         ))}

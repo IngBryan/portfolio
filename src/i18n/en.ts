@@ -60,7 +60,7 @@ export const en: Dictionary = {
             solution:
               "I built a wizard where each provider declares its own steps and fields through the Strategy design pattern. \nOn the frontend, a single generic form renders the screen from those fields, with no need to code a separate screen per provider. I added an intermediate layer between the frontend and the providers (BFF) that acts as a Facade: one entry point that dispatches by action and normalizes each provider's response into a single contract. \nOn the backend I combined the Strategy + Template Method design patterns to share the common logic across providers, and Factory to instantiate the right client based on the tenant.",
             challenges:
-              'Using Claude, the first iteration was a working prototype but not a scalable one, with poorly separated responsibilities. I learned to evaluate each external tool more carefully before adopting it, and to prioritize designing the solution before writing code, avoiding future technical debt.',
+              'The first version came out fast but not scalable: responsibilities were mixed and maintenance would have been expensive. I redesigned it before moving forward, and it left me two habits: evaluating each external tool before adopting it, and giving design its time before writing code.',
             result:
               'Campaigns are now built and launched without leaving the platform. By decoupling each provider from the flow through Strategy and Factory, adding a new one just means declaring its strategy, without touching the wizard or the rest of the backend.',
           },
@@ -90,10 +90,13 @@ export const en: Dictionary = {
   projects: {
     eyebrow: '02 — Work',
     title: 'Projects',
-    featured: 'Featured Project',
     viewDemo: 'View demo',
+    viewArticle: 'Technical paper',
+    viewArchitecture: 'Architecture document',
     viewCode: 'GitHub',
     techsLabel: 'Project technologies',
+    prevSlide: 'Previous',
+    nextSlide: 'Next',
     expand: 'Expand',
     expandImage: 'Expand image',
     close: 'Close',
@@ -102,12 +105,23 @@ export const en: Dictionary = {
     slideAlt: 'Project screenshot, slide',
     videoFallback: 'Your browser does not support video playback.',
     items: {
+      CargaUy: {
+        eyebrow: 'Featured Project',
+        title: 'Carga.uy',
+        body: `A platform to manage and audit the freight transport regulated by Uruguay's MTOP, built for the Enterprise Systems course (FIng, UdelaR): Jakarta EE on WildFly, three Next.js frontends, PostgreSQL and MongoDB.
+
+I worked on the central component, mainly on the automatic enforcement service —it consumes tracking events from RabbitMQ, persists them in MongoDB and applies configurable rules that open infringement cases—, on the backoffice dashboard and reports, and on deployment: Kubernetes on ANTEL's cloud, peripheral nodes on OpenShift, autoscaling with KEDA and HPA, integration with Grafana Cloud through Alloy and load testing with k6.
+
+In the stress test the system sustained around 12,450 confirmed events/s with no loss (20.9 million events), and frontoffice queries responded with a p95 of 59 ms.`,
+      },
       Portfolio: {
+        eyebrow: 'Featured Project',
         title: 'My Portfolio',
         body: `This portfolio was built with React, TypeScript, CSS, HTML and Bootstrap.
 Each section has a specific goal: introducing myself, showing my projects, listing my skills and offering an easy way to get in touch.`,
       },
       Antel: {
+        eyebrow: 'Featured Project',
         title: 'Antel Challenge',
         body: `Project built for the Antel Tech Challenge 2025 - Accesa Challenge.
 
